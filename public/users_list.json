@@ -1,0 +1,34 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Іван Петренко",
+      "email": "ivan.petrenko@example.com",
+      "group": "ЦА"
+    },
+    {
+      "id": 2,
+      "name": "Олена Коваль",
+      "email": "olena.koval@example.com",
+      "group": "постійні клієнти"
+    },
+    {
+      "id": 3,
+      "name": "Максим Шевченко",
+      "email": "maksym.shevchenko@example.com",
+      "group": "інші"
+    },
+    {
+      "id": 4,
+      "name": "Анна Мельник",
+      "email": "anna.melnyk@example.com",
+      "group": "ЦА"
+    },
+    {
+      "id": 5,
+      "name": "Дмитро Бондар",
+      "email": "dmytro.bondar@example.com",
+      "group": "постійні клієнти"
+    }
+  ]
+}

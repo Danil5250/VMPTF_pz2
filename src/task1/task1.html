@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task1</title>
+</head>
+<body>
+    
+
+    <script>
+
+        /*
+                    fetch не повертає одразу данні, спочатку повертається об'єкт Promise
+                    потім дані через час стають в JSON,
+                    тобто відправляється запит та очікується його результат
+
+                    then, catch = працюємо через Promise як цепочка методів
+                    then = коли дані прийшли, виконуємо
+
+                    await = простіший синтаксис для очікування виконання Promise у async function
+                    await = зачекай поки функція виконається та поверни її результат
+                */
+
+        //1
+        fetch('./my_data.json')
+        //читає відповідь як звичайний текст
+        .then(response => response.text())
+        .then(jsonString => {
+            const obj = JSON.parse(jsonString);
+            console.log("Way 1")
+            console.log(obj);
+            showData(obj, 1)
+        });
+
+        //2
+        async function loadData() {
+            try {
+                
+                const response = await fetch('./my_data.json');
+
+                const obj = JSON.parse(await response.text())
+
+                console.log("Way 2")
+                console.log(obj)
+
+                showData(obj, 2)
+            }
+            catch(e) {
+                console.error("Something went wrong:", e);
+            }
+        }
+
+        loadData()
+
+        //3
+        fetch('./my_data.json')
+        //одразу парсимо в json
+        .then(response => response.json())
+        .then(json => {
+            console.log("Way 3")
+            console.log(json);
+            showData(json, 3)
+        })
+        .catch(error => {
+            console.error("Something went wrong:", error);
+        });
+
+        
+
+        
+
+
+
+        function showData(obj, numberWayShow) {
+            const container = document.createElement("div");
+            container.style.borderBottom = "2px solid black";
+            container.style.marginBottom = "20px";
+
+            const title = document.createElement("h2");
+            title.textContent = `Way ${numberWayShow}`;
+            container.appendChild(title);
+
+            showPerson(container, {name: obj.name, age: obj.age, hobby: obj.hobby})
+            
+            if (obj.friends) {
+
+                const friendsTitle = document.createElement("h4");
+                friendsTitle.textContent = "Friends:";
+                container.appendChild(friendsTitle);
+
+                obj.friends.forEach((friend, number) => {
+                    showPerson(container, {name: friend.name, age: friend.age, hobby: friend.hobby})
+                })
+            }
+
+            
+            document.body.append(container)
+        }
+
+        function showPerson(container, person) {
+            const p = document.createElement("p");
+            
+            p.innerHTML = `<strong>Name:</strong> ${person.name} <br> 
+                        <strong>Age:</strong> ${person.age} <br>`;
+
+            person.hobby.forEach((h, index) => {
+                p.innerHTML += `Hobby #${index + 1}: ${h} <br/>`;
+            });
+
+            container.appendChild(p);
+    }
+
+
+    </script>
+</body>
+</html>

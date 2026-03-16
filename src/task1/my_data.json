@@ -1,0 +1,32 @@
+{
+    "name" : "Danil",
+    "age": 19,
+    "hobby": ["Programming", "Biking", "Travelling", "Language learning"],
+    "friends" : [
+        {
+            "name": "Alex",
+            "age": 20,
+            "hobby": ["Gaming", "Basketball"]
+        },
+        {
+            "name": "Maria",
+            "age": 18,
+            "hobby": ["Drawing", "Photography"]
+        },
+        {
+            "name": "Ivan",
+            "age": 21,
+            "hobby": ["Football", "Cars"]
+        },
+        {
+            "name": "Sofia",
+            "age": 19,
+            "hobby": ["Dancing", "Reading"]
+        },
+        {
+            "name": "Max",
+            "age": 22,
+            "hobby": ["Music", "Skateboarding"]
+        }
+    ]
+}

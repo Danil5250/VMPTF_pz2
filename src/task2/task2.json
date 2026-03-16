@@ -1,0 +1,13 @@
+{
+  "team": "Розробники",
+  "active": true,
+  "members": [
+    {"id": 1, "name": "Олексій", "role": "Frontend"},
+    {"id": 2, "name": "Марія", "role": "Backend"},
+    {"id": 3, "name": "Іван", "role": "Design"}
+  ],
+  "project": {
+    "name": "E-commerce Platform",
+    "version": 1.5
+  }
+}
